@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provider Voice Agent</title>
+  <meta name="description" content="AI Voice Agent for Healthcare Providers">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://unpkg.com/lucide@latest/css/lucide.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <header class="glass-header">
+      <div class="logo">
+        <i data-lucide="activity" class="logo-icon"></i>
+        <span>HumanaVoice</span>
+      </div>
+      <div class="user-profile">
+        <div class="avatar">Dr. S</div>
+        <span class="user-name">Dr. Smith</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="chat-section glass-panel">
+        <div class="chat-header">
+          <h2>Virtual Assistant</h2>
+          <span class="status-badge connected">Connected</span>
+        </div>
+        
+        <div class="transcript-container" id="transcript">
+          <div class="message system-message">
+            <div class="message-avatar"><i data-lucide="bot"></i></div>
+            <div class="message-bubble">
+              Hello Dr. Smith. I'm your AI assistant. You can ask me to check patient eligibility, coverage details, or claim status.
+            </div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="voice-controls">
+            <button id="mic-btn" class="mic-button" aria-label="Start Listening">
+              <i data-lucide="mic"></i>
+              <div class="pulse-ring"></div>
+            </button>
+            <p id="mic-status" class="mic-status">Tap microphone to speak</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <div class="glass-panel eligibility-card" id="eligibility-card">
+          <div class="card-header">
+            <h3>Eligibility & Analysis</h3>
+            <i data-lucide="file-check-2"></i>
+          </div>
+          
+          <div class="card-content empty-state" id="empty-state">
+            <div class="empty-icon"><i data-lucide="shield-question"></i></div>
+            <p>Awaiting intent detection...</p>
+            <span class="empty-subtext">Speak a query to extract patient data</span>
+          </div>
+
+          <div class="card-content data-state hidden" id="data-state">
+            <div class="data-group">
+              <span class="data-label">Detected Intent</span>
+              <span class="data-value highlight-intent" id="res-intent">Checking Eligibility</span>
+            </div>
+            
+            <div class="data-grid">
+              <div class="data-group">
+                <span class="data-label">Patient Name</span>
+                <span class="data-value" id="res-name">--</span>
+              </div>
+              <div class="data-group">
+                <span class="data-label">Member ID</span>
+                <span class="data-value" id="res-id">--</span>
+              </div>
+              <div class="data-group">
+                <span class="data-label">Status</span>
+                <span class="data-value status-active" id="res-status">--</span>
+              </div>
+              <div class="data-group">
+                <span class="data-label">Plan Type</span>
+                <span class="data-value" id="res-plan">--</span>
+              </div>
+            </div>
+
+            <div class="financials">
+              <div class="fin-item">
+                <span class="fin-label">Copay</span>
+                <span class="fin-value" id="res-copay">--</span>
+              </div>
+              <div class="fin-item">
+                <span class="fin-label">Deductible Met</span>
+                <span class="fin-value" id="res-deduct">--</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="glass-panel nlp-viz">
+           <div class="card-header">
+            <h3>NLP Pipeline Debugger</h3>
+            <i data-lucide="cpu"></i>
+          </div>
+          <div class="nlp-logs" id="nlp-logs">
+            <div class="log-entry">Pipeline initialized. Waiting for ASR input...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
